@@ -1,0 +1,137 @@
+# Roadmap: SoundGuessr
+
+**Created:** 2026-04-12
+**Milestone:** v1.0 — Hackathon MVP
+
+## Phase 1: Project Setup + Scene Dataset
+**Goal:** Next.js project scaffolded, 200+ scene descriptions written and stored as JSON
+**Requirements:** DATA-01, DATA-02
+**Plans:** 2/2 plans complete
+
+Plans:
+- [x] 01-01-PLAN.md — Scaffold Next.js 15 project, define Scene type contract, create validation script
+- [ ] 01-02-PLAN.md — Write 30 hero scenes, AI-generate 170+ scenes, validate complete dataset
+
+### Success Criteria
+- `npx next dev` runs without errors
+- `/data/scenes.json` contains 200+ scenes with all required fields
+- Each scene has difficulty tier (easy/medium/hard), 4-6 specific sounds, and SFX prompt text
+
+---
+
+## Phase 2: Turbopuffer Integration + Embedding Pipeline
+**Goal:** All scenes embedded and indexed in turbopuffer, queryable by vector search with metadata filtering
+**Requirements:** DATA-03, DATA-04
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 02-01-PLAN.md — Turbopuffer client, OpenAI embeddings, seed script, semantic search
+
+### Success Criteria
+- `npx tsx scripts/seed.ts` successfully indexes all 200+ scenes
+- Vector search for "busy Asian market" returns relevant scenes
+- Metadata filtering by difficulty tier works
+
+**Note:** TURBOPUFFER_API_KEY must be set in .env.local before running seed script.
+
+---
+
+## Phase 3: Audio Generation Pipeline
+**Goal:** ElevenLabs integration that generates layered soundscapes (SFX + music) for any scene
+**Requirements:** AUDIO-01, AUDIO-02, AUDIO-03, AUDIO-04, AUDIO-05
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 03-01-PLAN.md — ElevenLabs client, audio cache, generation API route, pre-generation script
+
+### Success Criteria
+- API route returns audio URLs for any scene (cached or freshly generated)
+- Hero scenes have pre-generated audio in `/public/audio/`
+- Each soundscape has distinct, layered audio (not a single flat SFX)
+
+---
+
+## Phase 4: Game Engine + Scoring
+**Goal:** Core game logic: round selection, guess submission, vector-distance scoring, hint system
+**Requirements:** GAME-01, GAME-02, GAME-03, GAME-04, GAME-05, GAME-06
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 04-01-PLAN.md — Game engine, scoring logic, 4 API routes (start, guess, hint, summary)
+
+### Success Criteria
+- Starting a game returns 5 scenes with correct difficulty distribution
+- Guessing "Tokyo, 1990s" for a Tokyo 1990s scene returns high score (~900+)
+- Guessing "Paris, 1800s" for a Tokyo 1990s scene returns low score
+- Hints work and reduce max score
+
+---
+
+## Phase 5: Frontend UI
+**Goal:** Polished, visually striking game interface suitable for hackathon demo video
+**Requirements:** UI-01, UI-02, UI-03, UI-04, UI-05, UI-06, UI-07
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 05-01-PLAN.md — Landing page, game play page, results page, shared components, dark theme
+
+### Success Criteria
+- Game is playable end-to-end in the browser
+- UI looks polished enough for a demo video (no placeholder/ugly states)
+- Responsive on mobile and desktop
+- Audio visualization responds to playback
+
+---
+
+## Phase 6: Sharing & Social
+**Goal:** Shareable results for social media virality
+**Requirements:** SHARE-01, SHARE-02, SHARE-03
+
+### Tasks
+1. Generate result card: either canvas-based image generation (html2canvas) or styled text block for copy-to-clipboard
+2. Result card includes: SoundGuessr logo, total score, performance title, round scores, game URL, #ElevenHacks, @turbopuffer @elevenlabsio
+3. Share buttons: Twitter/X, LinkedIn (copy text + image)
+4. OG meta tags in layout.tsx for social preview when sharing game URL
+5. Dynamic OG image for result pages (optional: Vercel OG image generation)
+
+### Success Criteria
+- Player can share results with one click
+- Shared links show proper social preview (OG tags)
+- Result card includes hackathon tags
+
+---
+
+## Phase 7: Deployment & Polish
+**Goal:** Live on Vercel, ready for hackathon submission and demo video
+**Requirements:** DEPLOY-01, DEPLOY-02, DEPLOY-03
+
+### Tasks
+1. Configure environment variables in Vercel (TURBOPUFFER_API_KEY, ELEVENLABS_API_KEY, OPENAI_API_KEY, TURBOPUFFER_REGION)
+2. Deploy to Vercel
+3. Test full game flow on deployed URL
+4. Performance optimization: ensure pre-generated audio loads fast, lazy-load non-critical assets
+5. Error handling: graceful fallbacks if API calls fail mid-game
+6. Final polish: loading states, error messages, edge cases (empty input, network errors)
+
+### Success Criteria
+- App is live and playable at a public URL
+- Full game completes without errors on deployed version
+- Page loads within 3 seconds
+
+---
+
+## Phase Summary
+
+| Phase | Goal | Requirements | Dependencies |
+|-------|------|-------------|-------------|
+| 1 | 2/2 | Complete   | 2026-04-12 |
+| 2 | Turbopuffer integration | DATA-03, DATA-04 | Phase 1 |
+| 3 | Audio generation pipeline | AUDIO-01–05 | Phase 2 |
+| 4 | Game engine + scoring | GAME-01–06 | Phase 2, 3 |
+| 5 | Frontend UI | UI-01–07 | Phase 4 |
+| 6 | Sharing & social | SHARE-01–03 | Phase 5 |
+| 7 | Deployment & polish | DEPLOY-01–03 | Phase 6 |
+
+---
+*Roadmap created: 2026-04-12*
+*Last updated: 2026-04-12 after Phase 1 planning*
